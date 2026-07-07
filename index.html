@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Oryphem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary-900: #1B3A1B;
+      --primary-800: #2E7D32;
+      --primary-700: #388E3C;
+      --primary-600: #43A047;
+      --primary-500: #4CAF50;
+      --primary-400: #66BB6A;
+      --primary-300: #81C784;
+      --primary-200: #A5D6A7;
+      --primary-100: #C8E6C9;
+      --primary-50: #E8F5E9;
+      --accent: #00E676;
+      --gold: #FFD700;
+      --silver: #C0C0C0;
+      --white: #FFFFFF;
+      --off-white: #F5FCF5;
+      --gray-50: #F0F6F0;
+      --gray-100: #E2ECE2;
+      --gray-200: #C5D6C5;
+      --gray-400: #94A8A0;
+      --gray-600: #4A5E52;
+      --gray-800: #1A2E1E;
+      --gray-900: #0D1A0E;
+      --font-display: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-jp: 'Noto Sans JP', 'Inter', sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+      --shadow-glow: 0 0 40px rgba(76,175,80,0.20);
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+      --transition-fast: 0.18s ease;
+      --nav-h: 68px;
+    }
+    [data-theme="light"], :root {
+      --bg: var(--white);
+      --bg-alt: var(--off-white);
+      --bg-card: var(--white);
+      --bg-glass: rgba(255,255,255,0.80);
+      --text: var(--gray-900);
+      --text-muted: var(--gray-600);
+      --text-subtle: var(--gray-400);
+      --border: var(--gray-100);
+      --border-strong: var(--gray-200);
+      --nav-bg: rgba(255,255,255,0.88);
+      --hero-gradient: linear-gradient(135deg,#E8F5E9 0%,#FFFFFF 60%,#E8F5E9 100%);
+      --card-shadow: 0 2px 16px rgba(46,125,50,0.07);
+    }
+    [data-theme="dark"] {
+      --bg: #080E09;
+      --bg-alt: #0D1A0E;
+      --bg-card: #111F12;
+      --bg-glass: rgba(11,22,12,0.82);
+      --text: #EEF5EE;
+      --text-muted: #94A8A0;
+      --text-subtle: #4A5E52;
+      --border: rgba(255,255,255,0.06);
+      --border-strong: rgba(255,255,255,0.10);
+      --nav-bg: rgba(8,14,9,0.90);
+      --hero-gradient: linear-gradient(135deg,#080E09 0%,#0D1A0E 60%,#080E09 100%);
+      --card-shadow: 0 2px 24px rgba(0,0,0,0.40);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    html[lang="ja"] body { font-family: var(--font-jp); }
+    body {
+      font-family: var(--font-display);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    body.menu-open { overflow: hidden; }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; font-family: inherit; cursor: pointer; }
+    ul { list-style: none; }
+    ::selection { background: var(--primary-500); color: var(--white); }
+    :focus-visible { outline: 2px solid var(--primary-500); outline-offset: 3px; border-radius: 4px; }
+
+    /* ---- CURSOR ---- */
+    #cursor-dot, #cursor-ring {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 99999;
+      transform: translate(-50%,-50%); transition: opacity 0.3s;
+    }
+    #cursor-dot { width: 8px; height: 8px; background: var(--primary-500); top: 0; left: 0; }
+    #cursor-ring {
+      width: 36px; height: 36px; border: 2px solid rgba(76,175,80,0.55);
+      top: 0; left: 0; transition: width 0.25s, height 0.25s, border-color 0.25s;
+    }
+    body.cursor-link #cursor-ring { width: 54px; height: 54px; border-color: var(--accent); }
+    @media (hover: none) { #cursor-dot, #cursor-ring { display: none; } body { cursor: auto; } }
+
+    /* ---- SCROLLBAR ---- */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-800); border-radius: 10px; }
+
+    /* ---- PROGRESS ---- */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary-800), var(--accent));
+      z-index: 9999; width: 0%; transition: width 0.1s linear;
+    }
+
+    /* ======== NAVIGATION ======== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+      background: var(--nav-bg); backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border); z-index: 1000;
+      display: flex; align-items: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    nav.scrolled { border-bottom-color: var(--primary-500); box-shadow: 0 4px 30px rgba(76,175,80,0.15); }
+    [data-theme="dark"] nav.scrolled { border-bottom-color: var(--primary-400); box-shadow: 0 4px 30px rgba(76,175,80,0.25); }
+    .nav-inner {
+      width: 100%; max-width: 1280px; margin: 0 auto;
+      padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--primary-800), var(--primary-500));
+      display: flex; align-items: center; justify-content: center; color: white;
+      font-weight: 700; font-size: 1rem; box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+    }
+    .nav-logo span { color: var(--primary-500); }
+    [data-theme="dark"] .nav-logo span { color: var(--primary-400); }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em;
+      padding: 7px 14px; border-radius: var(--radius-sm); color: var(--text-muted);
+      transition: color var(--transition-fast), background var(--transition-fast);
+      white-space: nowrap; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 2px; left: 50%;
+      width: 0; height: 2px; background: var(--primary-500);
+      transition: all 0.3s; transform: translateX(-50%);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary-700); background: var(--primary-50); }
+    [data-theme="dark"] .nav-links a:hover, [data-theme="dark"] .nav-links a.active { background: rgba(76,175,80,0.10); color: var(--primary-400); }
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-icon {
+      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-muted); font-size: 0.82rem;
+      transition: all var(--transition-fast);
+    }
+    .btn-icon:hover { color: var(--primary-700); border-color: var(--primary-300); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 36px; height: 36px; align-items: center; justify-content: center;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      opacity: 0; transform: translateY(-16px); transition: opacity 0.3s, transform 0.3s;
+    }
+    .mobile-nav.open { display: flex; opacity: 1; transform: translateY(0); }
+    .mobile-nav a {
+      font-family: var(--font-mono); font-size: 1.1rem; color: var(--text);
+      padding: 12px 32px; border-radius: var(--radius-md); width: 240px; text-align: center;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .mobile-nav a:hover { background: var(--primary-50); color: var(--primary-700); }
+    [data-theme="dark"] .mobile-nav a:hover { background: rgba(76,175,80,0.12); }
+
+    /* ======== LANGUAGE SWITCHER ======== */
+    .lang-switcher {
+      display: flex; align-items: center; gap: 2px;
+      background: var(--bg-alt); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 3px; overflow: hidden;
+    }
+    .lang-btn {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 4px; color: var(--text-muted);
+      background: transparent; transition: all 0.2s; letter-spacing: 0.03em;
+    }
+    .lang-btn.active { background: var(--primary-700); color: #fff; }
+    .lang-btn:hover:not(.active) { color: var(--primary-700); background: var(--primary-50); }
+    [data-theme="dark"] .lang-btn:hover:not(.active) { background: rgba(76,175,80,0.12); }
+
+    /* ======== CUSTOMIZER ======== */
+    #customizer {
+      position: fixed; right: -280px; top: 50%; transform: translateY(-50%);
+      width: 270px; background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg); padding: 24px 20px;
+      z-index: 998; box-shadow: var(--shadow-lg); transition: right var(--transition);
+      max-height: 90vh; overflow-y: auto;
+    }
+    #customizer.open { right: 0; }
+    .customizer-toggle {
+      position: absolute; left: -44px; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; background: var(--primary-800); color: white;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      box-shadow: -3px 0 12px rgba(0,0,0,0.15);
+    }
+    .customizer h4 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 16px; }
+    .customizer-section { margin-bottom: 20px; }
+    .customizer-section label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; }
+    .font-size-controls { display: flex; align-items: center; gap: 10px; }
+    .font-size-controls button {
+      width: 32px; height: 32px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--text);
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    }
+    #font-size-display { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); min-width: 36px; text-align: center; }
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-swatch {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .color-swatch.active { border-color: var(--text); transform: scale(1.15); }
+    .color-swatch:hover { transform: scale(1.2); }
+    .layout-options { display: flex; gap: 6px; flex-wrap: wrap; }
+    .layout-opt, .radius-opt {
+      flex: 1; padding: 6px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--text-muted);
+      font-size: 0.75rem; text-align: center; transition: all 0.2s; min-width: 60px;
+    }
+    .layout-opt.active, .radius-opt.active { border-color: var(--primary-700); color: var(--primary-700); background: var(--primary-50); }
+    [data-theme="dark"] .layout-opt.active, [data-theme="dark"] .radius-opt.active { background: rgba(76,175,80,0.12); }
+    .anim-toggle { display: flex; align-items: center; gap: 10px; }
+    .toggle-switch { position: relative; width: 44px; height: 24px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: var(--gray-200); border-radius: 24px; transition: background 0.25s; }
+    .toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: transform 0.25s; }
+    .toggle-switch input:checked + .toggle-slider { background: var(--primary-700); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    /* ======== SECTIONS ======== */
+    section { padding: 96px 0; }
+    .section-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; transition: max-width var(--transition); }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--primary-700); background: var(--primary-50);
+      border: 1px solid var(--primary-100); padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+    }
+    [data-theme="dark"] .section-tag { background: rgba(76,175,80,0.10); border-color: rgba(76,175,80,0.20); }
+    .section-title { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 16px; word-wrap: break-word; }
+    .section-title .accent { color: var(--primary-700); }
+    .section-desc { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; line-height: 1.75; word-wrap: break-word; }
+
+    /* ======== HERO ======== */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: var(--hero-gradient); padding-top: var(--nav-h);
+      position: relative; overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(76,175,80,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(76,175,80,0.055) 1px, transparent 1px);
+      background-size: 52px 52px; pointer-events: none;
+    }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; will-change: transform; }
+    .hero-orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(76,175,80,0.18) 0%, transparent 70%); top: -120px; right: -80px; animation: floatOrb 10s ease-in-out infinite; }
+    .hero-orb-2 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(0,230,118,0.10) 0%, transparent 70%); bottom: 20px; left: -80px; animation: floatOrb 13s ease-in-out infinite reverse; }
+    @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(20px,-30px) scale(1.04)} 66%{transform:translate(-15px,15px) scale(0.97)} }
+    .hero-inner {
+      width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px;
+      position: relative; z-index: 1; transition: max-width var(--transition);
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary-700); background: var(--primary-50);
+      border: 1px solid var(--primary-100); padding: 7px 16px; border-radius: 100px;
+      margin-bottom: 24px; opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    [data-theme="dark"] .hero-tag { background: rgba(76,175,80,0.10); border-color: rgba(76,175,80,0.25); }
+    .hero-tag .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+    .hero-name { font-size: clamp(2rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 12px; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; word-wrap: break-word; }
+    .hero-name .line2 { color: var(--primary-700); }
+    .hero-typed-wrap { font-family: var(--font-mono); font-size: clamp(0.85rem, 2vw, 1.05rem); color: var(--text-muted); margin-bottom: 28px; height: 28px; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+    #typed-text { color: var(--accent); }
+    .cursor-blink { animation: blink 0.9s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-desc { font-size: 1rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 36px; max-width: 500px; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, var(--primary-800), var(--primary-500));
+      color: white; padding: 14px 28px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.02em;
+      transition: all var(--transition-fast); box-shadow: 0 8px 25px rgba(76,175,80,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(76,175,80,0.45); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: transparent; color: var(--primary-800); padding: 14px 28px;
+      border-radius: var(--radius-md); font-weight: 700; font-size: 0.88rem;
+      border: 1.5px solid var(--primary-300); transition: all var(--transition-fast);
+    }
+    .btn-outline:hover { background: var(--primary-50); border-color: var(--primary-700); transform: translateY(-3px); }
+    [data-theme="dark"] .btn-outline { color: var(--primary-300); border-color: rgba(76,175,80,0.35); }
+    [data-theme="dark"] .btn-outline:hover { background: rgba(76,175,80,0.10); border-color: var(--primary-400); }
+    .hero-stats { display: flex; gap: 16px; opacity: 0; animation: fadeUp 0.7s 0.95s forwards; flex-wrap: wrap; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 16px 22px; text-align: center; box-shadow: var(--shadow-md); min-width: 80px; flex: 1; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary-700); letter-spacing: -0.03em; line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-subtle); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; opacity: 0; animation: fadeIn 0.9s 0.4s forwards; width: 100%; }
+    .hero-code-window {
+      background: var(--gray-900); border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.30); width: 100%; max-width: 440px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    [data-theme="light"] .hero-code-window { box-shadow: 0 24px 80px rgba(46,125,50,0.18); }
+    .code-title-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .dot-red { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; }
+    .dot-yellow { width: 11px; height: 11px; border-radius: 50%; background: #FFBD2E; }
+    .dot-green { width: 11px; height: 11px; border-radius: 50%; background: #28CA41; }
+    .code-file { font-family: var(--font-mono); font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-left: auto; }
+    .code-body { padding: 22px 24px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.9; overflow-x: auto; }
+    .code-ln { color: rgba(255,255,255,0.18); margin-right: 20px; user-select: none; font-size: 0.72rem; }
+    .code-kw{color:#569CD6} .code-fn{color:#DCDCAA} .code-str{color:#CE9178} .code-cm{color:#6A9955} .code-op{color:#D4D4D4} .code-var{color:#9CDCFE} .code-num{color:#B5CEA8}
+
+    /* ======== ABOUT ======== */
+    #about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; margin-top: 56px; }
+    .about-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--card-shadow); position: relative; overflow: hidden; }
+    .about-card::before { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:linear-gradient(90deg,var(--primary-700),var(--accent)); }
+    .about-avatar { width: 72px; height: 72px; background: linear-gradient(135deg,var(--primary-800),var(--primary-500)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(76,175,80,0.30); }
+    .about-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; word-wrap: break-word; }
+    .about-role { font-family: var(--font-mono); font-size: 0.78rem; color: var(--primary-700); margin-bottom: 14px; word-wrap: break-word; }
+    .about-location { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); word-wrap: break-word; }
+    .about-location i { color: var(--primary-500); font-size: 0.8rem; flex-shrink: 0; }
+    .about-content p { font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .about-content p strong { color: var(--text); font-weight: 700; }
+    .about-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 32px; }
+    .highlight-item { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: var(--bg-alt); border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .highlight-icon { width: 36px; height: 36px; background: linear-gradient(135deg,var(--primary-700),var(--primary-500)); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.85rem; flex-shrink: 0; }
+    .highlight-text { font-size: 0.85rem; color: var(--text-muted); }
+    .highlight-text strong { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 2px; }
+
+    /* ======== SERVICES ======== */
+    #services { background: var(--bg-alt); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 56px; }
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 32px 24px; box-shadow: var(--card-shadow); transition: all var(--transition-fast);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .service-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(76,175,80,0.04),transparent); opacity:0; transition:opacity 0.4s; }
+    .service-card:hover::before { opacity:1; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--primary-300); }
+    [data-theme="dark"] .service-card:hover { border-color: rgba(76,175,80,0.30); }
+    .service-card .icon-wrap { width: 64px; height: 64px; border-radius: var(--radius-md); background: linear-gradient(135deg,rgba(76,175,80,0.12),rgba(76,175,80,0.04)); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; transition: all 0.3s; }
+    .service-card:hover .icon-wrap { transform: scale(1.1) rotate(-5deg); background: linear-gradient(135deg,rgba(76,175,80,0.20),rgba(76,175,80,0.08)); }
+    .service-card i { font-size: 2.2rem; color: var(--primary-500); }
+    .service-card .badge {
+      display: inline-block; background: linear-gradient(135deg,var(--primary-800),var(--primary-500));
+      color: white; font-size: 0.65rem; font-weight: 700; padding: 4px 14px;
+      border-radius: 100px; margin-bottom: 16px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .service-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .service-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+    .service-card .learn-more { display: inline-block; margin-top: 16px; color: var(--primary-500); font-weight: 600; font-size: 0.85rem; opacity: 0; transform: translateY(10px); transition: all 0.3s; }
+    .service-card:hover .learn-more { opacity: 1; transform: translateY(0); }
+
+    /* ======== ACHIEVEMENTS ======== */
+    #achievements {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #achievements::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(76,175,80,0.05), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      margin-top: 56px;
+    }
+    .achievement-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--card-shadow);
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--silver));
+      opacity: 0.6;
+    }
+    .achievement-card:nth-child(2)::before {
+      background: linear-gradient(90deg, var(--silver), var(--primary-300));
+    }
+    .achievement-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-300);
+    }
+    [data-theme="dark"] .achievement-card:hover {
+      border-color: rgba(76,175,80,0.30);
+    }
+    .achievement-rank {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+    .rank-gold {
+      background: rgba(255, 215, 0, 0.15);
+      color: #B8860B;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+    [data-theme="dark"] .rank-gold {
+      background: rgba(255, 215, 0, 0.12);
+      color: #FFD700;
+      border-color: rgba(255, 215, 0, 0.2);
+    }
+    .rank-silver {
+      background: rgba(192, 192, 192, 0.15);
+      color: #6B7280;
+      border: 1px solid rgba(192, 192, 192, 0.3);
+    }
+    [data-theme="dark"] .rank-silver {
+      background: rgba(192, 192, 192, 0.10);
+      color: #C0C0C0;
+      border-color: rgba(192, 192, 192, 0.2);
+    }
+    .achievement-rank i { font-size: 0.85rem; }
+    .achievement-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+    .achievement-event {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--primary-700);
+      margin-bottom: 6px;
+    }
+    [data-theme="dark"] .achievement-event { color: var(--primary-400); }
+    .achievement-organizer {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .achievement-organizer i {
+      color: var(--primary-500);
+      margin-right: 6px;
+    }
+    .achievement-product {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 12px;
+      transition: all var(--transition-fast);
+    }
+    .achievement-product:hover {
+      border-color: var(--primary-300);
+      background: var(--bg-card);
+    }
+    .achievement-product-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+    .achievement-product-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-700);
+    }
+    [data-theme="dark"] .achievement-product-name { color: var(--primary-400); }
+    .achievement-product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .achievement-badge-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2.5rem;
+      opacity: 0.08;
+      color: var(--primary-500);
+    }
+    [data-theme="dark"] .achievement-badge-icon { opacity: 0.12; }
+
+    /* ======== CONTACT ======== */
+    #contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+    .contact-cta-group { display: flex; flex-direction: column; gap: 12px; }
+    .contact-cta-link { display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-md); transition: all var(--transition-fast); color: var(--text); }
+    .contact-cta-link:hover { border-color: var(--primary-300); transform: translateX(6px); box-shadow: var(--shadow-md); }
+    .contact-cta-icon { width: 44px; height: 44px; border-radius: var(--radius-sm); background: linear-gradient(135deg,var(--primary-700),var(--primary-500)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; flex-shrink: 0; }
+    .contact-cta-info { flex: 1; min-width: 0; }
+    .contact-cta-label { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+    .contact-cta-value { font-size: 0.95rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .contact-cta-link i.fa-chevron-right { color: var(--text-subtle); font-size: 0.8rem; }
+    .tech-stack-visual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tech-item { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 16px; text-align: center; transition: all var(--transition-fast); }
+    .tech-item:hover { border-color: var(--primary-300); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .tech-item i { font-size: 1.6rem; color: var(--primary-600); margin-bottom: 10px; display: block; }
+    .tech-item span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.03em; }
+
+    /* ======== FOOTER ======== */
+    footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 40px 0; }
+    .footer-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; transition: max-width var(--transition); }
+    .footer-logo { font-weight: 700; font-size: 1rem; color: var(--primary-700); }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono); text-align: center; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 0.85rem; transition: all var(--transition-fast); }
+    .footer-social:hover { color: var(--primary-700); border-color: var(--primary-300); transform: translateY(-2px); }
+
+    /* ======== ANIMATIONS ======== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1{transition-delay:0.1s} .reveal-delay-2{transition-delay:0.2s} .reveal-delay-3{transition-delay:0.3s} .reveal-delay-4{transition-delay:0.4s}
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .no-anim * { animation: none !important; transition: none !important; }
+
+    /* ======== BACK TO TOP ======== */
+    #back-top { position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; background: var(--primary-800); color: white; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: 0 4px 20px rgba(76,175,80,0.35); opacity: 0; transform: translateY(12px); transition: all var(--transition-fast); z-index: 990; }
+    #back-top.visible { opacity: 1; transform: translateY(0); }
+    #back-top:hover { background: var(--primary-700); transform: translateY(-2px); }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 1100px) { .nav-links a { padding: 7px 10px; font-size: 0.7rem; } }
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { justify-content: flex-start; }
+      .hero-stats { justify-content: flex-start; flex-wrap: wrap; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      section { padding: 64px 0; }
+      .section-inner { padding: 0 20px; }
+      .nav-inner { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .lang-switcher { display: none; }
+      .hero-inner { padding: 0 20px; }
+      .footer-inner { padding: 0 20px; flex-direction: column; text-align: center; }
+      .services-grid { grid-template-columns: 1fr; }
+      .achievements-grid { grid-template-columns: 1fr; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .tech-stack-visual { grid-template-columns: repeat(3, 1fr); }
+      #customizer { display: none; }
+      .hero-code-window { max-width: 100%; }
+      .hero-stats { gap: 8px; }
+      .stat-card { min-width: 70px; padding: 12px 14px; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: 1.9rem; }
+      .hero-cta { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; width: 100%; }
+      .section-title { font-size: 1.7rem; }
+      .tech-stack-visual { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tech-item { padding: 14px 8px; }
+      .achievement-card { padding: 24px 20px; }
+      .achievement-title { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+  <button id="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">O</span>
+        
+        <p>Ory<span>phem</span></p>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#hero" class="active" data-i18n="nav.home">Beranda</a></li>
+        <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+        <li><a href="#services" data-i18n="nav.services">Layanan</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Pencapaian</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+      </ul>
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
+          <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button class="lang-btn" data-lang="ja" aria-label="日本語">JP</button>
+        </div>
+        <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+    <a href="#hero" data-i18n="nav.home">Beranda</a>
+    <a href="#about" data-i18n="nav.about">Tentang</a>
+    <a href="#services" data-i18n="nav.services">Layanan</a>
+    <a href="#achievements" data-i18n="nav.achievements">Pencapaian</a>
+    <a href="#contact" data-i18n="nav.contact">Kontak</a>
+    <div style="margin-top:20px;display:flex;gap:10px;">
+      <button class="mobile-lang-btn" data-lang="id" style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:var(--radius-sm);background:var(--primary-700);color:#fff;border:none;">ID</button>
+      <button class="mobile-lang-btn" data-lang="en" style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:var(--radius-sm);background:var(--bg-alt);color:var(--text-muted);border:1px solid var(--border-strong);">EN</button>
+      <button class="mobile-lang-btn" data-lang="ja" style="font-family:var(--font-mono);font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:var(--radius-sm);background:var(--bg-alt);color:var(--text-muted);border:1px solid var(--border-strong);">JP</button>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOMIZER ===== -->
+  <div id="customizer" role="complementary" aria-label="UI Customizer">
+    <button class="customizer-toggle" id="customizer-toggle" aria-label="Open customizer">
+      <i class="fa-solid fa-sliders"></i>
+    </button>
+    <h4 data-i18n="customizer.title">Kustomisasi UI</h4>
+    <div class="customizer-section">
+      <label data-i18n="customizer.fontSize">Ukuran Font</label>
+      <div class="font-size-controls">
+        <button id="font-decrease"><i class="fa-solid fa-minus"></i></button>
+        <span id="font-size-display">100%</span>
+        <button id="font-increase"><i class="fa-solid fa-plus"></i></button>
+      </div>
+    </div>
+    <div class="customizer-section">
+      <label data-i18n="customizer.accent">Warna Aksen</label>
+      <div class="color-swatches">
+        <button class="color-swatch active" data-color="#4CAF50" style="background:#4CAF50;" aria-label="Green accent"></button>
+        <button class="color-swatch" data-color="#2196F3" style="background:#2196F3;" aria-label="Blue accent"></button>
+        <button class="color-swatch" data-color="#00B4D8" style="background:#00B4D8;" aria-label="Cyan accent"></button>
+        <button class="color-swatch" data-color="#EF4444" style="background:#EF4444;" aria-label="Red accent"></button>
+        <button class="color-swatch" data-color="#10B981" style="background:#10B981;" aria-label="Emerald accent"></button>
+      </div>
+    </div>
+    <div class="customizer-section">
+      <label data-i18n="customizer.radius">Border Radius</label>
+      <div class="layout-options">
+        <button class="radius-opt" data-radius="sharp" data-i18n="customizer.sharp">Tajam</button>
+        <button class="radius-opt active" data-radius="default" data-i18n="customizer.default">Default</button>
+        <button class="radius-opt" data-radius="round" data-i18n="customizer.round">Bulat</button>
+      </div>
+    </div>
+    <div class="customizer-section">
+      <label data-i18n="customizer.layout">Layout</label>
+      <div class="layout-options">
+        <button class="layout-opt active" data-layout="default" data-i18n="customizer.default">Default</button>
+        <button class="layout-opt" data-layout="compact" data-i18n="customizer.compact">Padat</button>
+        <button class="layout-opt" data-layout="wide" data-i18n="customizer.wide">Lebar</button>
+      </div>
+    </div>
+    <div class="customizer-section">
+      <label data-i18n="customizer.animations">Animasi</label>
+      <div class="anim-toggle">
+        <label class="toggle-switch">
+          <input type="checkbox" id="anim-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+        <span style="font-size:0.82rem;color:var(--text-muted)" data-i18n="customizer.enabled">Aktif</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <span class="dot"></span>
+          <span data-i18n="hero.tag">Solusi Teknologi Paling Efektif</span>
+        </div>
+        <h1 class="hero-name">
+          <span data-i18n="hero.title1">Solusi</span> <span class="line2" data-i18n="hero.title2">Teknologi</span><br>
+          <span data-i18n="hero.title3">untuk Bisnis Anda</span>
+        </h1>
+        <div class="hero-typed-wrap">
+          <span id="typed-text"></span><span class="cursor-blink">_</span>
+        </div>
+        <p class="hero-desc" data-i18n="hero.desc">
+          Oryphem mengintegrasikan inovasi digital untuk menyelesaikan setiap tantangan dengan pendekatan teknologi terdepan.
+        </p>
+        <div class="hero-cta">
+          <a href="#services" class="btn-primary">
+            <i class="fa-solid fa-rocket"></i> <span data-i18n="hero.cta.start">Mulai Sekarang</span>
+          </a>
+          <a href="#achievements" class="btn-outline">
+            <i class="fa-solid fa-trophy"></i> <span data-i18n="hero.cta.achievements">Lihat Pencapaian</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-label" data-i18n="hero.stats.national">Juara Nasional</div></div>
+          <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label" data-i18n="hero.stats.projects">Proyek</div></div>
+          <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label" data-i18n="hero.stats.support">Support</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-code-window" role="img" aria-label="Code editor">
+          <div class="code-title-bar">
+            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+            <span class="code-file">solution.py</span>
+          </div>
+          <div class="code-body">
+            <div><span class="code-ln">1</span><span class="code-cm"># Oryphem — Solusi Efektif</span></div>
+            <div><span class="code-ln">2</span></div>
+            <div><span class="code-ln">3</span><span class="code-kw">class </span><span class="code-fn">OryphemSolution</span><span class="code-op">:</span></div>
+            <div><span class="code-ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">name</span> <span class="code-op">=</span> <span class="code-str">"Oryphem"</span></div>
+            <div><span class="code-ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">moto</span> <span class="code-op">=</span> <span class="code-str">"Solusi Paling Efektif"</span></div>
+            <div><span class="code-ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">tech</span> <span class="code-op">= [</span></div>
+            <div><span class="code-ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Cloud"</span><span class="code-op">,</span> <span class="code-str">"AI"</span><span class="code-op">,</span></div>
+            <div><span class="code-ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Security"</span><span class="code-op">,</span> <span class="code-str">"Mobile"</span></div>
+            <div><span class="code-ln">9</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-op">]</span></div>
+            <div><span class="code-ln">10</span></div>
+            <div><span class="code-ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-kw">def </span><span class="code-fn">solve</span><span class="code-op">(</span><span class="code-var">problem</span><span class="code-op">):</span></div>
+            <div><span class="code-ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-kw">return</span> <span class="code-str">"Efektif ✅"</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag"><i class="fa-solid fa-info-circle"></i> <span data-i18n="about.tag">Tentang Kami</span></div>
+        <h2 class="section-title" id="about-title"><span data-i18n="about.title1">Mengenal</span> <span class="accent" data-i18n="about.title2">Oryphem</span></h2>
+        <p class="section-desc" data-i18n="about.desc">Kami percaya bahwa setiap masalah memiliki solusi teknologi yang tepat.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-avatar"><i class="fa-solid fa-rocket"></i></div>
+          <div class="about-name">Oryphem</div>
+          <div class="about-role" data-i18n="about.role">Solusi Teknologi Paling Efektif</div>
+          <div class="about-location"><i class="fa-solid fa-location-dot"></i> Indonesia</div>
+        </div>
+        <div class="about-content reveal reveal-delay-2">
+          <p data-i18n-html="about.p1"><strong>Oryphem</strong> adalah perusahaan teknologi yang berkomitmen memberikan solusi paling efektif untuk setiap permasalahan bisnis Anda.</p>
+          <p data-i18n-html="about.p2">Dengan moto <strong>"We are committed to providing the most effective solution"</strong>, kami menghadirkan produk yang benar-benar menyelesaikan akar permasalahan anda dengan solusi digital.</p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <div class="highlight-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="highlight-text"><strong data-i18n="about.h1.title">Pendekatan Efektif</strong><span data-i18n="about.h1.desc">Solusi berbasis analisis mendalam</span></div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="highlight-text"><strong data-i18n="about.h2.title">Tim Ahli</strong><span data-i18n="about.h2.desc">10+ tahun pengalaman sesuai dengan bidang masing masing</span></div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon"><i class="fa-solid fa-headset"></i></div>
+              <div class="highlight-text"><strong data-i18n="about.h3.title">Dukungan Responsif</strong><span data-i18n="about.h3.desc">Support 24/7 siap membantu Anda</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag"><i class="fa-solid fa-cubes"></i> <span data-i18n="services.tag">Layanan Kami</span></div>
+        <h2 class="section-title" id="services-title"><span data-i18n="services.title1">Solusi</span> <span class="accent" data-i18n="services.title2">Teknologi</span></h2>
+        <p class="section-desc" data-i18n="services.desc">Berbagai layanan yang kami tawarkan untuk menjawab kebutuhan bisnis modern Anda.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-cloud-upload-alt"></i></div>
+          <h3>Cloud Solutions</h3>
+          <p data-i18n="services.cloud">Migrasi dan sinkronisasi data tanpa hambatan. Solusi infrastruktur modern yang scalable.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-shield-alt"></i></div>
+          <h3>Cybersecurity</h3>
+          <p data-i18n="services.security">Keamanan siber proaktif yang mengidentifikasi dan menetralisir ancaman sebelum berdampak.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-brain"></i></div>
+          <h3>AI & Analytics</h3>
+          <p data-i18n="services.ai">Platform analitik cerdas yang mengubah data kompleks menjadi keputusan bisnis efektif.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p data-i18n="services.app">Pengembangan aplikasi responsif yang fokus pada pengalaman pengguna dan performa tinggi.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-network-wired"></i></div>
+          <h3>IT Infrastructure</h3>
+          <p data-i18n="services.infrastructure">Solusi infrastruktur IT yang scalable dan handal untuk mendukung pertumbuhan bisnis Anda.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <span class="badge" data-i18n="services.badge">Layanan</span>
+          <div class="icon-wrap"><i class="fa-solid fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p data-i18n="services.support">Dukungan teknis responsif dan profesional siap membantu Anda kapan saja.</p>
+          <span class="learn-more" data-i18n="services.learn">Pelajari →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements" aria-labelledby="achievements-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag"><i class="fa-solid fa-trophy"></i> <span data-i18n="achievements.tag">Pencapaian</span></div>
+        <h2 class="section-title" id="achievements-title"><span data-i18n="achievements.title1">Prestasi</span> <span class="accent" data-i18n="achievements.title2">Oryphem</span></h2>
+        <p class="section-desc" data-i18n="achievements.desc">Berbagai pencapaian yang telah diraih oleh tim Oryphem dalam kompetisi tingkat nasional.</p>
+      </div>
+      <div class="achievements-grid">
+        <!-- Achievement 1: Juara 2 IT Fest -->
+        <div class="achievement-card reveal reveal-delay-1">
+          <div class="achievement-badge-icon"><i class="fa-solid fa-award"></i></div>
+          <div class="achievement-rank rank-silver">
+            <i class="fa-solid fa-medal"></i> <span data-i18n="achievement.rank2">Juara 2</span>
+          </div>
+          <h3 class="achievement-title" data-i18n="achievement.itfest.title">Hackathon IT Fest Nasional</h3>
+          <div class="achievement-event"><i class="fa-solid fa-calendar-alt"></i> 2025</div>
+          <div class="achievement-organizer"><i class="fa-solid fa-building-columns"></i> <span data-i18n="achievement.itfest.org">Politeknik Negeri Samarinda</span></div>
+          <div class="achievement-product">
+            <div class="achievement-product-label"><i class="fa-solid fa-code"></i> <span data-i18n="achievement.product">Produk Unggulan</span></div>
+            <div class="achievement-product-name">SayGenFix</div>
+            <div class="achievement-product-desc" data-i18n-html="achievement.itfest.desc"><strong>Essay Generate and Fix</strong> — Platform AI untuk generate dan koreksi esai otomatis dengan fitur PDF processing.</div>
+          </div>
+        </div>
+
+        <!-- Achievement 2: Juara 2 INFEST -->
+        <div class="achievement-card reveal reveal-delay-2">
+          <div class="achievement-badge-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="achievement-rank rank-silver">
+            <i class="fa-solid fa-medal"></i> <span data-i18n="achievement.rank2">Juara 2</span>
+          </div>
+          <h3 class="achievement-title" data-i18n="achievement.infest.title">Hackathon INFEST Nasional</h3>
+          <div class="achievement-event"><i class="fa-solid fa-calendar-alt"></i> 2026</div>
+          <div class="achievement-organizer"><i class="fa-solid fa-building-columns"></i> <span data-i18n="achievement.infest.org">Politeknik Manufaktur Negeri Bangka Belitung</span></div>
+          <div class="achievement-product">
+            <div class="achievement-product-label"><i class="fa-solid fa-code"></i> <span data-i18n="achievement.product">Produk Unggulan</span></div>
+            <div class="achievement-product-name">Smart MBG</div>
+            <div class="achievement-product-desc" data-i18n-html="achievement.infest.desc"><strong>Smart Makan Bergizi Gratis</strong> — Solusi pintar untuk program makan bergizi gratis dengan sistem manajemen dan distribusi yang efisien.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="contact.tag">Kontak Kami</span></div>
+        <h2 class="section-title" id="contact-title"><span data-i18n="contact.title1">Mari</span> <span class="accent" data-i18n="contact.title2">Berkolaborasi</span></h2>
+        <p class="section-desc" data-i18n="contact.desc">Tertarik berkolaborasi atau membutuhkan solusi teknologi? Kami siap membantu Anda.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal reveal-delay-1">
+          <div class="contact-cta-group">
+            <a href="#" class="contact-cta-link">
+              <div class="contact-cta-icon"><i class="fa-solid fa-map-marker-alt"></i></div>
+              <div class="contact-cta-info">
+                <div class="contact-cta-label" data-i18n="contact.address">Alamat</div>
+                <div class="contact-cta-value">Samarinda, Indonesia</div>
+              </div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="tech-stack-visual">
+            <div class="tech-item"><i class="fa-solid fa-cloud"></i><span>Cloud</span></div>
+            <div class="tech-item"><i class="fa-solid fa-shield-halved"></i><span>Security</span></div>
+            <div class="tech-item"><i class="fa-solid fa-brain"></i><span>AI</span></div>
+            <div class="tech-item"><i class="fa-solid fa-mobile-screen"></i><span>Mobile</span></div>
+            <div class="tech-item"><i class="fa-solid fa-database"></i><span>Data</span></div>
+            <div class="tech-item"><i class="fa-solid fa-code"></i><span>DevOps</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">Ory<span>phem</span></div>
+      <div class="footer-copy">&copy; <span id="footer-year"></span> Oryphem. <span data-i18n="footer.rights">All rights reserved.</span></div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/oryphem.tech" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/Oryphem" class="footer-social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+
+  /* ================================================================
+     TRANSLATIONS
+  ================================================================ */
+  const TRANSLATIONS = {
+    id: {
+      'nav.home': 'Beranda',
+      'nav.about': 'Tentang',
+      'nav.services': 'Layanan',
+      'nav.achievements': 'Pencapaian',
+      'nav.contact': 'Kontak',
+      'hero.tag': 'Solusi Teknologi Paling Efektif',
+      'hero.title1': 'Solusi',
+      'hero.title2': 'Teknologi',
+      'hero.title3': 'untuk Bisnis Anda',
+      'hero.desc': 'Oryphem mengintegrasikan inovasi digital untuk menyelesaikan setiap tantangan dengan pendekatan teknologi terdepan.',
+      'hero.cta.start': 'Mulai Sekarang',
+      'hero.cta.achievements': 'Lihat Pencapaian',
+      'hero.stats.national': 'Juara Nasional',
+      'hero.stats.projects': 'Proyek',
+      'hero.stats.support': 'Support',
+      'about.tag': 'Tentang Kami',
+      'about.title1': 'Mengenal',
+      'about.title2': 'Oryphem',
+      'about.desc': 'Kami percaya bahwa setiap masalah memiliki solusi teknologi yang tepat.',
+      'about.role': 'Solusi Teknologi Paling Efektif',
+      'about.p1': '<strong>Oryphem</strong> adalah perusahaan teknologi yang berkomitmen memberikan solusi paling efektif untuk setiap permasalahan bisnis Anda.',
+      'about.p2': 'Dengan moto <strong>"We are committed to providing the most effective solution"</strong>, kami menghadirkan produk yang benar-benar menyelesaikan akar permasalahan anda dengan solusi digital.',
+      'about.h1.title': 'Pendekatan Efektif',
+      'about.h1.desc': 'Solusi berbasis analisis mendalam',
+      'about.h2.title': 'Tim Ahli',
+      'about.h2.desc': '10+ tahun pengalaman sesuai dengan bidang masing masing',
+      'about.h3.title': 'Dukungan Responsif',
+      'about.h3.desc': 'Support 24/7 siap membantu Anda',
+      'services.tag': 'Layanan Kami',
+      'services.title1': 'Solusi',
+      'services.title2': 'Teknologi',
+      'services.desc': 'Berbagai layanan yang kami tawarkan untuk menjawab kebutuhan bisnis modern Anda.',
+      'services.badge': 'Layanan',
+      'services.cloud': 'Migrasi dan sinkronisasi data tanpa hambatan. Solusi infrastruktur modern yang scalable.',
+      'services.security': 'Keamanan siber proaktif yang mengidentifikasi dan menetralisir ancaman sebelum berdampak.',
+      'services.ai': 'Platform analitik cerdas yang mengubah data kompleks menjadi keputusan bisnis efektif.',
+      'services.app': 'Pengembangan aplikasi responsif yang fokus pada pengalaman pengguna dan performa tinggi.',
+      'services.infrastructure': 'Solusi infrastruktur IT yang scalable dan handal untuk mendukung pertumbuhan bisnis Anda.',
+      'services.support': 'Dukungan teknis responsif dan profesional siap membantu Anda kapan saja.',
+      'services.learn': 'Pelajari →',
+      'achievements.tag': 'Pencapaian',
+      'achievements.title1': 'Prestasi',
+      'achievements.title2': 'Oryphem',
+      'achievements.desc': 'Berbagai pencapaian yang telah diraih oleh tim Oryphem dalam kompetisi tingkat nasional.',
+      'achievement.rank2': 'Juara 2',
+      'achievement.product': 'Produk Unggulan',
+      'achievement.itfest.title': 'Hackathon IT Fest Nasional',
+      'achievement.itfest.org': 'Politeknik Negeri Samarinda',
+      'achievement.itfest.desc': '<strong>Essay Generate and Fix</strong> — Platform AI untuk generate dan koreksi esai otomatis dengan fitur PDF processing.',
+      'achievement.infest.title': 'Hackathon INFEST Nasional',
+      'achievement.infest.org': 'Politeknik Manufaktur Negeri Bangka Belitung',
+      'achievement.infest.desc': '<strong>Smart Makan Bergizi Gratis</strong> — Solusi pintar untuk program makan bergizi gratis dengan sistem manajemen dan distribusi yang efisien.',
+      'contact.tag': 'Kontak Kami',
+      'contact.title1': 'Mari',
+      'contact.title2': 'Berkolaborasi',
+      'contact.desc': 'Tertarik berkolaborasi atau membutuhkan solusi teknologi? Kami siap membantu Anda.',
+      'contact.address': 'Alamat',
+      'footer.rights': 'All rights reserved.',
+      'customizer.title': 'Kustomisasi UI',
+      'customizer.fontSize': 'Ukuran Font',
+      'customizer.accent': 'Warna Aksen',
+      'customizer.radius': 'Border Radius',
+      'customizer.sharp': 'Tajam',
+      'customizer.default': 'Default',
+      'customizer.round': 'Bulat',
+      'customizer.layout': 'Layout',
+      'customizer.compact': 'Padat',
+      'customizer.wide': 'Lebar',
+      'customizer.animations': 'Animasi',
+      'customizer.enabled': 'Aktif',
+    },
+    en: {
+      'nav.home': 'Home',
+      'nav.about': 'About',
+      'nav.services': 'Services',
+      'nav.achievements': 'Achievements',
+      'nav.contact': 'Contact',
+      'hero.tag': 'Most Effective Technology Solution',
+      'hero.title1': 'Technology',
+      'hero.title2': 'Solutions',
+      'hero.title3': 'for Your Business',
+      'hero.desc': 'Oryphem integrates digital innovation to solve every challenge with cutting-edge technology approaches.',
+      'hero.cta.start': 'Get Started',
+      'hero.cta.achievements': 'View Achievements',
+      'hero.stats.national': 'National Winner',
+      'hero.stats.projects': 'Projects',
+      'hero.stats.support': 'Support',
+      'about.tag': 'About Us',
+      'about.title1': 'About',
+      'about.title2': 'Oryphem',
+      'about.desc': 'We believe every problem has the right technology solution.',
+      'about.role': 'Most Effective Technology Solution',
+      'about.p1': '<strong>Oryphem</strong> is a technology company committed to providing the most effective solutions for all your business challenges.',
+      'about.p2': 'With the motto <strong>"We are committed to providing the most effective solution"</strong>, we deliver products that truly address the root of your problems with digital solutions.',
+      'about.h1.title': 'Effective Approach',
+      'about.h1.desc': 'Solutions based on in-depth analysis',
+      'about.h2.title': 'Expert Team',
+      'about.h2.desc': '10+ years of experience in their respective fields',
+      'about.h3.title': 'Responsive Support',
+      'about.h3.desc': '24/7 support ready to assist you',
+      'services.tag': 'Our Services',
+      'services.title1': 'Technology',
+      'services.title2': 'Solutions',
+      'services.desc': 'Various services we offer to meet your modern business needs.',
+      'services.badge': 'Service',
+      'services.cloud': 'Seamless data migration and synchronization. Scalable modern infrastructure solutions.',
+      'services.security': 'Proactive cybersecurity that identifies and neutralizes threats before they impact.',
+      'services.ai': 'Intelligent analytics platform that transforms complex data into effective business decisions.',
+      'services.app': 'Responsive application development focused on user experience and high performance.',
+      'services.infrastructure': 'Scalable and reliable IT infrastructure solutions to support your business growth.',
+      'services.support': 'Responsive and professional technical support ready to assist you anytime.',
+      'services.learn': 'Learn More →',
+      'achievements.tag': 'Achievements',
+      'achievements.title1': 'Achievements',
+      'achievements.title2': 'of Oryphem',
+      'achievements.desc': 'Various achievements earned by the Oryphem team in national-level competitions.',
+      'achievement.rank2': '2nd Place',
+      'achievement.product': 'Featured Product',
+      'achievement.itfest.title': 'IT Fest National Hackathon',
+      'achievement.itfest.org': 'Politeknik Negeri Samarinda',
+      'achievement.itfest.desc': '<strong>Essay Generate and Fix</strong> — AI platform for automatic essay generation and correction with PDF processing features.',
+      'achievement.infest.title': 'INFEST National Hackathon',
+      'achievement.infest.org': 'Politeknik Manufaktur Negeri Bangka Belitung',
+      'achievement.infest.desc': '<strong>Smart Free Nutritious Meal</strong> — Smart solution for free nutritious meal programs with efficient management and distribution systems.',
+      'contact.tag': 'Contact Us',
+      'contact.title1': "Let's",
+      'contact.title2': 'Collaborate',
+      'contact.desc': 'Interested in collaborating or need technology solutions? We are ready to help you.',
+      'contact.address': 'Address',
+      'footer.rights': 'All rights reserved.',
+      'customizer.title': 'Customize UI',
+      'customizer.fontSize': 'Font Size',
+      'customizer.accent': 'Accent Color',
+      'customizer.radius': 'Border Radius',
+      'customizer.sharp': 'Sharp',
+      'customizer.default': 'Default',
+      'customizer.round': 'Round',
+      'customizer.layout': 'Layout',
+      'customizer.compact': 'Compact',
+      'customizer.wide': 'Wide',
+      'customizer.animations': 'Animations',
+      'customizer.enabled': 'Enabled',
+    },
+    ja: {
+      'nav.home': 'ホーム',
+      'nav.about': '会社概要',
+      'nav.services': 'サービス',
+      'nav.achievements': '実績',
+      'nav.contact': 'お問い合わせ',
+      'hero.tag': '最も効果的なテクノロジーソリューション',
+      'hero.title1': 'テクノロジー',
+      'hero.title2': 'ソリューション',
+      'hero.title3': 'ビジネスのために',
+      'hero.desc': 'Oryphemは、最先端のテクノロジーアプローチであらゆる課題を解決するためにデジタルイノベーションを統合します。',
+      'hero.cta.start': '今すぐ始める',
+      'hero.cta.achievements': '実績を見る',
+      'hero.stats.national': '全国優勝',
+      'hero.stats.projects': 'プロジェクト',
+      'hero.stats.support': 'サポート',
+      'about.tag': '会社概要',
+      'about.title1': 'Oryphemに',
+      'about.title2': 'ついて',
+      'about.desc': 'あらゆる問題には適切なテクノロジーソリューションがあると信じています。',
+      'about.role': '最も効果的なテクノロジーソリューション',
+      'about.p1': '<strong>Oryphem</strong>は、お客様のビジネスのあらゆる課題に対して最も効果的なソリューションを提供することに尽力しているテクノロジー企業です。',
+      'about.p2': '<strong>"私たちは最も効果的なソリューションを提供することにコミットしています"</strong>というモットーのもと、デジタルソリューションで問題の根本に真に対処する製品を提供しています。',
+      'about.h1.title': '効果的なアプローチ',
+      'about.h1.desc': '徹底的な分析に基づくソリューション',
+      'about.h2.title': '専門家チーム',
+      'about.h2.desc': '各分野で10年以上の経験',
+      'about.h3.title': '迅速なサポート',
+      'about.h3.desc': '24時間365日サポート体制',
+      'services.tag': 'サービス',
+      'services.title1': 'テクノロジー',
+      'services.title2': 'ソリューション',
+      'services.desc': '現代のビジネスニーズにお応えする各種サービス。',
+      'services.badge': 'サービス',
+      'services.cloud': 'シームレスなデータ移行と同期。スケーラブルな最新インフラソリューション。',
+      'services.security': '被害が出る前に脅威を特定して無効化するプロアクティブなサイバーセキュリティ。',
+      'services.ai': '複雑なデータを効果的なビジネス判断に変えるインテリジェント分析プラットフォーム。',
+      'services.app': 'ユーザーエクスペリエンスと高性能に焦点を当てたレスポンシブアプリケーション開発。',
+      'services.infrastructure': 'ビジネス成長をサポートするスケーラブルで信頼性の高いITインフラソリューション。',
+      'services.support': 'いつでもご利用いただける迅速で専門的なテクニカルサポート。',
+      'services.learn': '詳細を見る →',
+      'achievements.tag': '実績',
+      'achievements.title1': 'Oryphemの',
+      'achievements.title2': '実績',
+      'achievements.desc': 'Oryphemチームが全国レベルのコンペティションで獲得した各種実績。',
+      'achievement.rank2': '準優勝',
+      'achievement.product': '注目製品',
+      'achievement.itfest.title': 'IT Fest 全国ハッカソン',
+      'achievement.itfest.org': 'サマリンダ国立工科大学',
+      'achievement.itfest.desc': '<strong>エッセイ生成・修正</strong> — PDF処理機能を備えた自動エッセイ生成・修正のAIプラットフォーム。',
+      'achievement.infest.title': 'INFEST 全国ハッカソン',
+      'achievement.infest.org': 'バンカブリトゥン国立製造工科大学',
+      'achievement.infest.desc': '<strong>スマート無料栄養食事</strong> — 効率的な管理・配布システムを備えた無料栄養食事プログラムのスマートソリューション。',
+      'contact.tag': 'お問い合わせ',
+      'contact.title1': '一緒に',
+      'contact.title2': '協力しましょう',
+      'contact.desc': 'コラボレーションやテクノロジーソリューションにご興味がありますか？私たちはお手伝いする準備ができています。',
+      'contact.address': '住所',
+      'footer.rights': 'All rights reserved.',
+      'customizer.title': 'UIカスタマイズ',
+      'customizer.fontSize': 'フォントサイズ',
+      'customizer.accent': 'アクセントカラー',
+      'customizer.radius': '境界半径',
+      'customizer.sharp': 'シャープ',
+      'customizer.default': 'デフォルト',
+      'customizer.round': 'ラウンド',
+      'customizer.layout': 'レイアウト',
+      'customizer.compact': 'コンパクト',
+      'customizer.wide': 'ワイド',
+      'customizer.animations': 'アニメーション',
+      'customizer.enabled': '有効',
+    }
+  };
+
+  /* ================================================================
+     I18N ENGINE
+  ================================================================ */
+  let currentLang = localStorage.getItem('lang') || 'id';
+
+  function t(key) {
+    return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) ||
+           (TRANSLATIONS['id'] && TRANSLATIONS['id'][key]) || key;
+  }
+
+  function applyTranslations() {
+    // Text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+    // HTML content
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      const val = t(key);
+      if (val) el.innerHTML = val;
+    });
+    // Update html lang
+    document.documentElement.setAttribute('lang', currentLang);
+    // Update typed phrases
+    updateTypedPhrases();
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    // Update all lang buttons
+    document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      if (btn.classList.contains('active')) {
+        btn.style.background = 'var(--primary-700)';
+        btn.style.color = '#fff';
+        btn.style.border = 'none';
+      } else {
+        btn.style.background = 'var(--bg-alt)';
+        btn.style.color = 'var(--text-muted)';
+        btn.style.border = '1px solid var(--border-strong)';
+      }
+    });
+    applyTranslations();
+  }
+
+  // Lang button click handlers
+  document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+  });
+
+  /* ================================================================
+     TYPED TEXT (multilingual)
+  ================================================================ */
+  const TYPED_PHRASES = {
+    id: ['Cloud Solutions', 'Cybersecurity', 'AI & Analytics', 'App Development', 'IT Infrastructure', '24/7 Support'],
+    en: ['Cloud Solutions', 'Cybersecurity', 'AI & Analytics', 'App Development', 'IT Infrastructure', '24/7 Support'],
+    ja: ['クラウドソリューション', 'サイバーセキュリティ', 'AIと分析', 'アプリ開発', 'ITインフラ', '24時間サポート'],
+  };
+
+  let phraseIdx = 0, charIdx = 0, deleting = false, typedTimeout = null;
+  const typedEl = document.getElementById('typed-text');
+
+  function updateTypedPhrases() {
+    phraseIdx = 0; charIdx = 0; deleting = false;
+    if (typedTimeout) clearTimeout(typedTimeout);
+    typeLoop();
+  }
+
+  function typeLoop() {
+    const phrases = TYPED_PHRASES[currentLang] || TYPED_PHRASES['id'];
+    const phrase = phrases[phraseIdx];
+    if (deleting) {
+      typedEl.textContent = phrase.substring(0, charIdx--);
+      if (charIdx < 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; typedTimeout = setTimeout(typeLoop, 400); return; }
+      typedTimeout = setTimeout(typeLoop, 48);
+    } else {
+      typedEl.textContent = phrase.substring(0, charIdx++);
+      if (charIdx > phrase.length) { deleting = true; typedTimeout = setTimeout(typeLoop, 1800); return; }
+      typedTimeout = setTimeout(typeLoop, 72);
+    }
+  }
+
+  /* ================================================================
+     INIT
+  ================================================================ */
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // Set initial active lang buttons
+  document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-lang') === currentLang;
+    btn.classList.toggle('active', isActive);
+    if (isActive) {
+      btn.style.background = 'var(--primary-700)';
+      btn.style.color = '#fff';
+      btn.style.border = 'none';
+    } else {
+      btn.style.background = 'var(--bg-alt)';
+      btn.style.color = 'var(--text-muted)';
+      btn.style.border = '1px solid var(--border-strong)';
+    }
+  });
+
+  applyTranslations();
+  typeLoop();
+
+  /* ================================================================
+     THEME
+  ================================================================ */
+  (function initTheme() {
+    const saved = localStorage.getItem('theme');
+    const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    updateThemeIcon(theme);
+  })();
+
+  function updateThemeIcon(theme) {
+    const icon = document.getElementById('theme-icon');
+    if (!icon) return;
+    icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  }
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon(next);
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('theme')) {
+      const theme = e.matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeIcon(theme);
+    }
+  });
+
+  /* ================================================================
+     CURSOR
+  ================================================================ */
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (dot && ring && window.matchMedia('(hover: hover)').matches) {
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+    });
+    (function animateRing() {
+      ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+    document.querySelectorAll('a, button, .service-card, .achievement-card, .tech-item, .color-swatch, .layout-opt, .radius-opt, .lang-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-link'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-link'));
+    });
+  }
+
+  /* ================================================================
+     SCROLL PROGRESS & BACK TO TOP
+  ================================================================ */
+  const progressBar = document.getElementById('scroll-progress');
+  const backTop = document.getElementById('back-top');
+  const navbar = document.querySelector('nav');
+  
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    backTop.classList.toggle('visible', scrollTop > 400);
+    navbar.classList.toggle('scrolled', scrollTop > 50);
+  }, { passive: true });
+  
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ================================================================
+     MOBILE NAV
+  ================================================================ */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    mobileNav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  });
+  document.querySelectorAll('.mobile-nav a, .mobile-lang-btn').forEach(link => {
+    link.addEventListener('click', () => {
+      if (link.classList.contains('mobile-lang-btn')) return;
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      hamburger.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* ================================================================
+     ACTIVE NAV LINK
+  ================================================================ */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => navObserver.observe(s));
+
+  /* ================================================================
+     REVEAL ON SCROLL
+  ================================================================ */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.10 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ================================================================
+     CUSTOMIZER
+  ================================================================ */
+  const custPanel = document.getElementById('customizer');
+  document.getElementById('customizer-toggle').addEventListener('click', () => custPanel.classList.toggle('open'));
+
+  let fontSize = 100;
+  const fsDisplay = document.getElementById('font-size-display');
+  document.getElementById('font-increase').addEventListener('click', () => { fontSize = Math.min(fontSize + 5, 130); document.documentElement.style.fontSize = fontSize + '%'; fsDisplay.textContent = fontSize + '%'; });
+  document.getElementById('font-decrease').addEventListener('click', () => { fontSize = Math.max(fontSize - 5, 80); document.documentElement.style.fontSize = fontSize + '%'; fsDisplay.textContent = fontSize + '%'; });
+
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+      const color = swatch.getAttribute('data-color');
+      document.documentElement.style.setProperty('--primary-500', color);
+      document.documentElement.style.setProperty('--primary-800', color);
+      document.documentElement.style.setProperty('--primary-700', color);
+    });
+  });
+
+  document.querySelectorAll('.layout-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.layout-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      const maxWidths = { default: '1200px', compact: '900px', wide: '1440px' };
+      document.querySelectorAll('.section-inner, .hero-inner, .footer-inner, .nav-inner').forEach(el => {
+        el.style.maxWidth = maxWidths[opt.getAttribute('data-layout')] || '1200px';
+      });
+    });
+  });
+
+  document.querySelectorAll('.radius-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.radius-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      const radiusType = opt.getAttribute('data-radius');
+      const root = document.documentElement;
+      if(radiusType === 'sharp') {
+         root.style.setProperty('--radius-sm', '0px');
+         root.style.setProperty('--radius-md', '0px');
+         root.style.setProperty('--radius-lg', '0px');
+         root.style.setProperty('--radius-xl', '0px');
+      } else if(radiusType === 'round') {
+         root.style.setProperty('--radius-sm', '12px');
+         root.style.setProperty('--radius-md', '24px');
+         root.style.setProperty('--radius-lg', '32px');
+         root.style.setProperty('--radius-xl', '48px');
+      } else {
+         root.style.setProperty('--radius-sm', '6px');
+         root.style.setProperty('--radius-md', '12px');
+         root.style.setProperty('--radius-lg', '20px');
+         root.style.setProperty('--radius-xl', '32px');
+      }
+    });
+  });
+
+  document.getElementById('anim-toggle').addEventListener('change', e => {
+    document.body.classList.toggle('no-anim', !e.target.checked);
+  });
+
+  /* ================================================================
+     CARD EFFECTS
+  ================================================================ */
+  document.querySelectorAll('.service-card, .achievement-card').forEach(card => {
+    card.addEventListener('click', function() {
+      this.style.transform = 'scale(0.97)';
+      setTimeout(() => { this.style.transform = ''; }, 200);
+    });
+  });
+
+  /* ================================================================
+     SMOOTH SCROLL FOR NAV LINKS
+  ================================================================ */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        const offset = 80;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+
+  console.log('🌿 Oryphem — Solusi Teknologi Paling Efektif');
+  console.log('🌐 Multi Language: ID | EN | JP');
+  console.log('🏆 Pencapaian:');
+  console.log('  🥈 Juara 2 Hackathon IT Fest Nasional - Politeknik Negeri Samarinda');
+  console.log('  📝 Produk: SayGenFix (Essay Generate and Fix)');
+  console.log('  🥈 Juara 2 Hackathon INFEST Nasional - Politeknik Manufaktur Negeri Bangka Belitung');
+  console.log('  🍽️ Produk: Smart MBG (Smart Makan Bergizi Gratis)');
+  </script>
+</body>
+</html>
